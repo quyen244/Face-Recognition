@@ -1,0 +1,71 @@
+1️⃣ ONNX là gì? (nói đơn giản)
+
+👉 ONNX (Open Neural Network Exchange) =
+“file chuẩn để đóng gói model AI”
+
+Ví dụ:
+
+Train model bằng PyTorch
+
+Export ra .onnx
+
+Chạy model đó bằng:
+
+C++
+
+Python
+
+Java
+
+Trên CPU / GPU / TensorRT
+
+➡️ Không cần PyTorch nữa
+
+2️⃣ Vì sao InsightFace, RetinaFace dùng ONNX?
+
+Vì:
+
+⚡ Nhanh hơn PyTorch
+
+📦 Nhẹ, dễ deploy
+
+🖥️ Chạy được CPU / GPU
+
+🔌 Dùng được trên Windows, Linux, Edge, Server
+
+InsightFace:
+
+retinaface.onnx   → Face Detection
+arcface.onnx      → Face Embedding
+
+3️⃣ Kiến trúc tổng quát khi dùng ONNX
+PyTorch / TensorFlow
+        ↓ export
+      ONNX
+        ↓
+  ONNX Runtime
+        ↓
+  CPU / GPU / TensorRT
+
+4️⃣ ONNX Runtime là gì?
+
+👉 ONNX Runtime = engine để chạy model ONNX
+
+import onnxruntime as ort
+
+session = ort.InferenceSession("model.onnx")
+output = session.run(None, {"input": x})
+
+
+✔ Không cần torch
+✔ Nhẹ
+✔ Dùng cho production
+
+5️⃣ So sánh nhanh ONNX vs PyTorch
+Tiêu chí	PyTorch	ONNX
+Train model	✅	❌
+Inference	⚠️ chậm hơn	⚡ nhanh
+Deploy	❌ nặng	✅ nhẹ
+Đa nền tảng	❌	✅
+
+📌 Train = PyTorch → Deploy = ONNX

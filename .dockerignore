@@ -1,0 +1,10 @@
+data/
+embeddings/
+logs/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitattributes
+docs/
+*.md

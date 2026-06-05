@@ -1,0 +1,73 @@
+1️⃣ Alignment là gì? (nói 1 câu)
+
+👉 Alignment = xoay + kéo + cắt khuôn mặt sao cho:
+
+2 mắt nằm ngang
+
+mũi ở giữa
+
+kích thước mặt giống nhau
+
+➡️ để AI so sánh mặt chính xác hơn
+
+2️⃣ Vì sao cần Alignment?
+
+Giả sử cùng 1 người nhưng ảnh như này 👇
+
+Ảnh A	Ảnh B
+Mặt thẳng	Mặt nghiêng
+Mắt lệch	Mắt ngang
+Gần camera	Xa camera
+
+❌ Không alignment
+→ ArcFace thấy rất khác nhau
+→ Vector embedding xa nhau
+→ Nhận nhầm người
+
+✅ Có alignment
+→ Mặt được “đưa về tư thế chuẩn”
+→ Embedding gần nhau
+
+4️⃣ Alignment dùng cái gì để làm?
+🔹 Landmark (điểm đặc trưng)
+
+Model detect mặt trả về các điểm:
+
+Left eye   (x1, y1)
+Right eye  (x2, y2)
+Nose       (x3, y3)
+Mouth L/R
+
+
+📌 RetinaFace trả về 5 landmarks
+
+5️⃣ Alignment thực hiện như thế nào? (từng bước)
+🔢 Bước 1: Lấy tọa độ 2 mắt
+Left eye  = (x1, y1)
+Right eye = (x2, y2)
+
+🔢 Bước 2: Tính góc nghiêng
+angle = arctan((y2 - y1) / (x2 - x1))
+
+🔢 Bước 3: Xoay ảnh ngược lại
+rotate image by -angle
+
+🔢 Bước 4: Crop mặt theo kích thước chuẩn
+
+Ví dụ:
+
+112 × 112 (ArcFace)
+
+160 × 160 (FaceNet)
+
+6️⃣ Ví dụ đời thường (rất dễ hiểu)
+
+🎯 Alignment giống như chụp ảnh thẻ
+
+Không nghiêng đầu
+
+Mắt nhìn thẳng
+
+Khoảng cách mắt–mũi chuẩn
+
+➡️ AI thích ảnh thẻ hơn ảnh selfie 😂

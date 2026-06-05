@@ -1,0 +1,10 @@
+numpy
+opencv-python-headless
+Pillow
+scikit-learn
+scikit-image
+mediapipe
+deepface
+tf-keras
+gradio>=4.0.0
+tqdm
